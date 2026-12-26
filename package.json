@@ -1,0 +1,54 @@
+{
+  "name": "invoice-desk",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "An invoice desk with an AI Connect chat, where a payment is recorded once however many times the call arrives, and every tool call is metered.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev:backend": "node --watch backend/src/index.ts",
+    "dev:frontend": "vite",
+    "build": "tsc -b && vite build",
+    "start": "node backend/src/index.ts",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "node --test \"backend/test/**/*.test.ts\"",
+    "send-three-copies": "node backend/scripts/sendThreeCopies.ts"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^11.1.6",
+    "@fastify/rate-limit": "^11.3.1",
+    "@fastify/static": "^11.0.0",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@tensorpass/aiconnect": "^0.1.27",
+    "fastify": "^5.12.10",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@tailwindcss/vite": "^4.3.5",
+    "@tensorpass/aiconnect-react": "^0.1.27",
+    "@types/node": "^24.19.5",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^8.4.6"
+  }
+}
